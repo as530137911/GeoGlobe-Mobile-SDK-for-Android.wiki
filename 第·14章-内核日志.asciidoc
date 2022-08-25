@@ -1,0 +1,14 @@
+调试过程中如果出现内核异常可以在代码中添加如下代码来打开内核日志：
+```
+Log.setShowDebug(true);
+Log.setShowError(true);
+Log.setShowInfo(true);
+Log.setShowWarn(true);
+GsLogger.Default().LogLevel(GsLogLevel.eLOGALL);
+```
+将内核日志输出到文件中,不需要再logcat中显示：
+```
+//此处需要特别注意，创建的GsFileCustomLogOutput生命周期需要足够覆盖整个需要输出日志的周期，否则会引起野指针问题导致内核崩溃
+output = new GsFileCustomLogOutput("路径",true);
+GsLogger.Default().CustomOutput(output);
+```
